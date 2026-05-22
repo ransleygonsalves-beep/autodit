@@ -1,12 +1,16 @@
-# Uses the official Playwright image which includes Chromium + all system libs
-FROM mcr.microsoft.com/playwright:v1.50.0-noble
+# Playwright image version must match the playwright package version in package.json
+FROM mcr.microsoft.com/playwright:v1.60.0-noble
 
 WORKDIR /app
 
+# Install dependencies first (better layer caching)
 COPY package*.json ./
 RUN npm ci
 
+# Copy source
 COPY . .
+
+# Build Next.js
 RUN npm run build
 
 EXPOSE 3000
